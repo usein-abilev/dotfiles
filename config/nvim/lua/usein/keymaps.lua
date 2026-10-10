@@ -11,6 +11,10 @@ set("n", "<leader>pv", "<cmd>Oil<CR>")
 set("v", "J", ":m '>+1<CR>gv=gv")
 set("v", "K", ":m '<-2<CR>gv=gv")
 
+-- indent selection
+set("v", "<", "<gv", { desc = "Indent left and reselect" })
+set("v", ">", ">gv", { desc = "Indent right and reselect" })
+
 -- Resize windows
 set("n", "<M-,>", "<c-w>5<")
 set("n", "<M-.>", "<c-w>5>")
@@ -23,6 +27,23 @@ set('n', '<leader>u', vim.cmd.UndotreeToggle)
 -- Git integration
 set("n", "<leader>gs", vim.cmd.Git);
 
+-- Treesitter parent/child node selection
+set({ "n", "x", "o" }, "<A-o>", function()
+    if vim.treesitter.get_parser(nil, nil, { error = false }) then
+        require("vim.treesitter._select").select_parent(vim.v.count1)
+    else
+        vim.lsp.buf.selection_range(vim.v.count1)
+    end
+end, { desc = "Select parent treesitter node or outer lsp selection" })
+
+set({ "n", "x", "o" }, "<A-i>", function()
+    if vim.treesitter.get_parser(nil, nil, { error = false }) then
+        require("vim.treesitter._select").select_child(vim.v.count1)
+    else
+        vim.lsp.buf.selection_range(-vim.v.count1)
+    end
+end, { desc = "Select child treesitter node or inner lsp selection" })
+
 -- Global LSP attach handler
 vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("UserLspConfig", {}),
@@ -30,7 +51,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         local opts = { buffer = args.buf, silent = true, noremap = true }
         local builtin = require("telescope.builtin")
 
-        set("n", "gd", builtin.lsp_definitions, opts)
+        set("n", "gd", vim.lsp.buf.definition, opts)
         set("n", "gr", builtin.lsp_references, opts)
         set("n", "gi", builtin.lsp_implementations, opts)
         set("n", "gt", builtin.lsp_type_definitions, opts)

@@ -17,10 +17,8 @@ return {
     },
 
     -- Theme
-    { "blazkowolf/gruber-darker.nvim" },
-    { "ellisonleao/gruvbox.nvim",     priority = 1000, config = true },
-
-    -- { "mg979/vim-visual-multi" }, - why when *cgn. exists
+    -- { "blazkowolf/gruber-darker.nvim" },
+    { "ellisonleao/gruvbox.nvim", priority = 1000, config = true },
 
     { "mbbill/undotree" },
 

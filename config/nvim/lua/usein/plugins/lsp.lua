@@ -8,6 +8,7 @@ return {
         "hrsh7th/cmp-cmdline",
         "hrsh7th/cmp-nvim-lsp",
         "hrsh7th/cmp-buffer",
+        "saadparwaiz1/cmp_luasnip",
         "hrsh7th/nvim-cmp",
         {
             "folke/lazydev.nvim",
@@ -24,8 +25,8 @@ return {
     config = function()
         require("mason").setup()
         require("mason-lspconfig").setup({
+            automatic_enable = false,
             ensure_installed = {
-                "ts_ls",
                 "gopls",
                 "eslint",
                 "lua_ls",
@@ -69,10 +70,10 @@ return {
             matching = { disallow_symbol_nonprefix_matching = false },
         })
         local capabilities = require("cmp_nvim_lsp").default_capabilities()
-        vim.lsp.enable("ts_ls", { capabilities = capabilities })
-        vim.lsp.enable("gopls", { capabilities = capabilities })
-        vim.lsp.enable("eslint", {
-            capabilities = capabilities,
+        vim.lsp.config("*", { capabilities = capabilities })
+
+        -- EslintFixAll on save for eslint-attached buffers
+        vim.lsp.config("eslint", {
             on_attach = function(client, bufnr)
                 vim.api.nvim_create_autocmd("BufWritePre", {
                     buffer = bufnr,
@@ -80,6 +81,8 @@ return {
                 })
             end,
         })
+
+        vim.lsp.enable({ "gopls", "eslint", "lua_ls", "tsc" })
 
         -- Diagnostics look
         vim.diagnostic.config({

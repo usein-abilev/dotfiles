@@ -16,3 +16,10 @@ vim.opt.termguicolors = true
 vim.opt.cursorline = true
 vim.opt.signcolumn = "yes"
 vim.g.omni_sql_no_default_maps = 1
+
+vim.opt.langmap = table.concat({
+    "ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯ;ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "фисвуапршолдьтщзйкыегмцчня;abcdefghijklmnopqrstuvwxyz",
+    "ёЁ;`~", "хХ;[{", "ъЪ;]}", "№;#",
+    "жЖ;\\;:", "эЭ;'\\\"", "бБ;\\,<", "юЮ;.>",
+}, ",")
