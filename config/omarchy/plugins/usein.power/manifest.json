@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "usein.power",
+  "name": "Power",
+  "version": "1.0.0",
+  "author": "usein",
+  "description": "Top-bar power button that opens the Omarchy power menu",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "PowerButton.qml"
+  },
+  "barWidget": {
+    "displayName": "Power button",
+    "description": "Opens the Omarchy menu on the System (power) submenu",
+    "category": "System",
+    "allowMultiple": false
+  }
+}

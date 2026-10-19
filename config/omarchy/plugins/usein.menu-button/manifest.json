@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "usein.menu-button",
+  "name": "Menu button",
+  "version": "1.0.0",
+  "author": "usein",
+  "description": "Instant in-process launcher button for the Omarchy menu",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "MenuButton.qml"
+  },
+  "barWidget": {
+    "displayName": "Menu button",
+    "description": "Opens the Omarchy menu (instant, no subprocess)",
+    "category": "Compositor",
+    "allowMultiple": false
+  }
+}

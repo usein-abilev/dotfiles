@@ -1,1 +1,8 @@
 config/nvim/*.json
+
+# The omarchy shell fork is its own repo, cloned here by scripts/install.sh
+/omarchy/
+
+# Omarchy writes the background-switcher thumbnail cache into the user config
+config/omarchy/backgrounds/
+config/hypr/scripts/__pycache__/
