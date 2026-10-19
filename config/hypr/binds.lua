@@ -2,9 +2,13 @@
 ---- KEYBINDINGS ----
 ---------------------
 local mainMod = "SUPER"
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("~/.local/bin/cliphist-pick"))
+-- hl.bind(mainMod .. " + V",  l.dsp.exec_cmd("~/.local/bin/cliphist-pick"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("omarchy-shell shell toggle omarchy.clipboard"))
+hl.bind(mainMod .. " + period",
+    hl.dsp.exec_cmd("omarchy-shell shell toggle omarchy.emojis"))
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("omarchy-shell shell toggle omarchy.menu"))
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + M",
@@ -15,11 +19,39 @@ hl.bind(mainMod .. " + SHIFT + T", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 
-SCR_OUTPUT = "~/Pictures/Screenshots"
-hl.bind("Print", hl.dsp.exec_cmd(hyprshot .. " -m region --clipboard-only -z"), { locked = true })
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd(hyprshot .. " -m output -o " .. SCR_OUTPUT .. " -z"), { locked = true })
-hl.bind("CTRL + SHIFT + Print", hl.dsp.exec_cmd(hyprshot .. " -m output --clipboard-only -z"), { locked = true })
-hl.bind("ALT + Print", hl.dsp.exec_cmd(hyprshot .. " -m window -o " .. SCR_OUTPUT .. " -z"), { locked = true })
+-- Screenshots / recording / OCR — omarchy capture pipeline
+hl.bind("Print", hl.dsp.exec_cmd("omarchy-capture-screenshot"), { locked = true })
+hl.bind("ALT + Print", hl.dsp.exec_cmd(
+        "omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord"),
+    { locked = true })
+hl.bind("SUPER + CTRL + Print", hl.dsp.exec_cmd("omarchy-capture-text"), { locked = true })
+-- reopen last notification (= open editor for the last screenshot/recording)
+hl.bind("SUPER + ALT + comma", hl.dsp.exec_cmd("omarchy-shell notifications invokeLast"))
+
+-- Dictation (voxtype). F9 is push-to-talk, Super+Ctrl+X toggles.
+-- Declared here rather than inherited from the omarchy fork because config/hypr
+-- never loads default.hypr.bindings — it defines its own binds.
+-- Replaces the retired scripts/voice-dictation.py, whose Ctrl+Shift+V paste
+-- could not reach TUIs; voxtype types through the compositor instead.
+-- Unconditional on purpose: Hyprland sandboxes os.execute (it is a function but
+-- always returns nil), so a `command -v voxtype` guard can never fire here.
+-- voxtype is a permanent, systemd-enabled part of the setup, and if it were ever
+-- removed these binds would just fail silently rather than break the session.
+hl.bind("F9", hl.dsp.exec_cmd("voxtype record start"), { locked = true })
+hl.bind("F9", hl.dsp.exec_cmd("voxtype record stop"), { locked = true, release = true })
+hl.bind(mainMod .. " + CTRL + X", hl.dsp.exec_cmd("voxtype record toggle"))
+
+-- Display toggles (mirror upstream utilities.lua). The mirror + both-on
+-- states are driven via omarchy-hyprland-monitor-internal[-mirror] toggles;
+-- the panel's DISPLAYS rows call omarchy-display-switch for one-screen
+-- switching / recovery.
+hl.bind("SUPER + CTRL + D", hl.dsp.exec_cmd("omarchy-shell shell toggle omarchy.monitor"))
+hl.bind("SUPER + CTRL + Delete", hl.dsp.exec_cmd("omarchy-hyprland-monitor-internal toggle"))
+hl.bind("SUPER + CTRL + ALT + Delete", hl.dsp.exec_cmd("omarchy-hyprland-monitor-internal-mirror toggle"))
+
+-- Lid close/open → clamshell (external-only) / recovery respectively
+hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("omarchy-system-lid-close"), { locked = true })
+hl.bind("switch:off:Lid Switch", hl.dsp.exec_cmd("omarchy-hyprland-monitor-clamshell"), { locked = true })
 
 -- Move focus with mainMod + Vim keys
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))

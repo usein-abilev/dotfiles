@@ -2,13 +2,14 @@
 terminal    = "alacritty"
 fileManager = "nautilus"
 -- handled by scripts/super-launcher.py (evdev listener)
-hyprshot    = "/usr/local/bin/hyprshot"
 
 ------------------
 ---- MONITORS ----
 ------------------
-hl.monitor({ output = "eDP-1", disabled = true })
-hl.monitor({ output = "DP-1", mode = "2560x1440@120", position = "0x0", scale = 1 })
+-- Base display profiles + GDK_SCALE live in monitors.lua and are the single
+-- source of truth. omarchy-* helpers persist runtime display state (e.g. the
+-- internal panel disabled) as toggles that override this baseline per reload.
+require("monitors")
 
 ---------------------
 ---- ENVIRONEMNT ----
@@ -22,6 +23,33 @@ hl.env("LIBVA_DRIVER_NAME", "nvidia")
 hl.env("GBM_BACKEND", "nvidia-drm")
 -- indirect is more stable on NVIDIA 500-series drivers
 hl.env("NVD_BACKEND", "indirect")
+-- omarchy shell checkout (quattro branch); consumed by start-omarchy.sh,
+-- bin/* helpers and keybind IPC calls
+hl.env("OMARCHY_PATH", os.getenv("HOME") .. "/dotfiles/omarchy")
+-- capture helpers on PATH so binds resolve omarchy-* / tensaku-edit directly
+-- ~/.local/bin first: ttfx and other user tools must resolve in Hyprland-spawned
+-- children (TTY login PATH lacks it, which broke omarchy-screensaver)
+-- omarchy-shims next: local overrides win over the fork's bin/
+-- Guarded: this block re-runs on every config load (hyprctl reload), and an
+-- unguarded prepend adds another duplicate set to PATH each time.
+local function prepend_path(dirs, current)
+    for i = #dirs, 1, -1 do
+        if not (":" .. current .. ":"):find(":" .. dirs[i] .. ":", 1, true) then
+            current = dirs[i] .. ":" .. current
+        end
+    end
+    return current
+end
+
+local home = os.getenv("HOME")
+hl.env("PATH", prepend_path({
+    home .. "/.local/bin",
+    home .. "/dotfiles/config/hypr/scripts/omarchy-shims",
+    home .. "/dotfiles/omarchy/bin",
+}, os.getenv("PATH") or ""))
+-- where omarchy-capture-screenshot saves; eng+rus tesseract langs for OCR
+hl.env("OMARCHY_SCREENSHOT_DIR", os.getenv("HOME") .. "/Pictures/Screenshots")
+hl.env("OMARCHY_OCR_LANGS", "eng+rus")
 
 hl.config({
     misc = {
@@ -88,6 +116,24 @@ hl.window_rule({
     float = true,
 })
 
+-- Screenshot annotation editor; must float so tensaku sizes its own
+-- window around the captured image (no fixed-size rule)
+hl.window_rule({
+    name   = "tensaku-editor",
+    match  = { class = "dev.tensaku.Tensaku" },
+    float  = true,
+    center = true,
+})
+
+-- Fullscreen screensaver (omarchy apps/system.lua)
+hl.window_rule({
+    name       = "omarchy-screensaver",
+    match      = { class = "org.omarchy.screensaver" },
+    fullscreen = true,
+    float      = true,
+    animation  = "slide",
+})
+
 ---------------
 ---- INPUT ----
 ---------------
@@ -96,7 +142,7 @@ hl.config({
         kb_layout    = "us,ru",
         kb_variant   = "",
         kb_model     = "",
-        kb_options   = "grp:alt_shift_toggle",
+        kb_options   = "grp:alt_shift_toggle,compose:ralt",
         kb_rules     = "",
 
         follow_mouse = 2,
@@ -123,3 +169,20 @@ hl.device({
 require("autostart")
 require("appearance")
 require("binds")
+
+-------------------------
+---- OMARCHY TOGGLES ----
+-------------------------
+-- Load persistent runtime toggles written by omarchy-* helpers
+-- (omarchy-display-switch, omarchy-hyprland-monitor-internal, ...).
+-- Each file in $XDG_STATE_HOME/omarchy/toggles/hypr/ is a Lua snippet that
+-- overrides the base monitor config above (e.g. internal-monitor-disable.lua
+-- sets hl.monitor({ output = "eDP-1", disabled = true })).
+-- NOTE: applied last so toggles take precedence over monitors.lua; store these
+-- as state, never tracked in the dotfiles tree.
+do
+    local omarchy_path = os.getenv("HOME") .. "/dotfiles/omarchy"
+    local state_home = os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")
+    package.path = omarchy_path .. "/?.lua;" .. state_home .. "/?.lua;" .. package.path
+    require("default.hypr.toggles")
+end

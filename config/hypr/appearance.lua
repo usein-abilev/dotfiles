@@ -3,15 +3,15 @@ hl.config({
         gaps_in           = 5,
         gaps_out          = 5,
 
-        border_size       = 2,
+        border_size       = 1,
 
         col               = {
             active_border   = {
                 colors = {
-                    "rgba(999999ff)",
-                    "rgba(999999ff)"
+                    "rgba(aaaaaaff)",
+                    "rgba(111111ff)"
                 },
-                angle = 45
+                angle = 45,
             },
             inactive_border = "rgba(595959aa)",
         },
@@ -26,7 +26,7 @@ hl.config({
     },
 
     decoration = {
-        rounding         = 3,
+        rounding         = 10,
         rounding_power   = 2,
 
         active_opacity   = 1.0,
@@ -77,3 +77,6 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 1, bezier = "almostL
 hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1, bezier = "almostLinear", style = "fade" })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 1, bezier = "quick" })
+
+-- Remove animation from the slurp region picker used by screenshots/recording
+hl.layer_rule({ match = { namespace = "selection" }, no_anim = true, animation = "none" })

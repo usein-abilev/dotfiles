@@ -1,0 +1,19 @@
+#!/bin/bash
+# Shim for omarchy-theme-set-gnome: sync color-scheme/gtk-theme only,
+# never touch icon-theme so the user's GNOME icon choice survives.
+if [[ -z ${DBUS_SESSION_BUS_ADDRESS:-} ]]; then
+  exit 0
+fi
+
+THEME_DIR=$HOME/.local/state/omarchy/current/theme
+COLORS_FILE="$THEME_DIR/colors.toml"
+
+mode=$(omarchy-theme-color --file "$COLORS_FILE" mode)
+
+if [[ $mode == "light" ]]; then
+  gsettings set org.gnome.desktop.interface color-scheme "prefer-light"
+  gsettings set org.gnome.desktop.interface gtk-theme "Adwaita"
+else
+  gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"
+  gsettings set org.gnome.desktop.interface gtk-theme "Adwaita-dark"
+fi
