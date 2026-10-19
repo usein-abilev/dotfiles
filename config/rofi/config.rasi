@@ -2,6 +2,7 @@
 
 configuration {
     show-icons: true;
+    drun-match-fields: "name,generic,exec,keywords";
 }
 
 * {

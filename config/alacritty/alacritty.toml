@@ -16,9 +16,9 @@ family = "SFMono Nerd Font"
 style = "Italic"
 
 [font.normal]
-# family = "JetBrains Mono"
-# style = "Regular"
-family = "SFMono Nerd Font"
+family = "JetBrains Mono"
+# family = "SFMono Nerd Font"
+style = "Medium"
 
 [general]
 import = [
@@ -30,11 +30,11 @@ TERM = "xterm-256color"
 
 [window]
 dynamic_title = true
-padding.x = 5
-padding.y = 5
+padding.x = 14
+padding.y = 14
 
 [colors.primary]
-background = '#1c1c1f'
+background = '#181818'
 foreground = '#ffffff'
 
 [colors.normal]
@@ -57,3 +57,65 @@ magenta = '#c061cb'
 cyan    = '#33c7de'
 white   = '#ffffff'
 
+# Shift+Insert pastes clipboard
+[keyboard]
+bindings = [
+  { key = "Insert", mods = "Shift", action = "Paste" },
+
+  # Russian layout: translate Ctrl/Alt+RU-letter to the Latin control
+  # sequence (same letter table as nvim langmap). Legacy encoding has no
+  # representation for Ctrl+non-ASCII, so these keep shortcuts working
+  # in nvim, tmux and shells regardless of layout.
+  { key = "ф", mods = "Control", chars = "\u0001" },  # a
+  { key = "и", mods = "Control", chars = "\u0002" },  # b
+  { key = "с", mods = "Control", chars = "\u0003" },  # c
+  { key = "в", mods = "Control", chars = "\u0004" },  # d
+  { key = "у", mods = "Control", chars = "\u0005" },  # e
+  { key = "а", mods = "Control", chars = "\u0006" },  # f
+  { key = "п", mods = "Control", chars = "\u0007" },  # g
+  { key = "р", mods = "Control", chars = "\u0008" },  # h
+  { key = "ш", mods = "Control", chars = "\u0009" },  # i
+  { key = "о", mods = "Control", chars = "\u000a" },  # j
+  { key = "л", mods = "Control", chars = "\u000b" },  # k
+  { key = "д", mods = "Control", chars = "\u000c" },  # l
+  { key = "ь", mods = "Control", chars = "\u000d" },  # m
+  { key = "т", mods = "Control", chars = "\u000e" },  # n
+  { key = "щ", mods = "Control", chars = "\u000f" },  # o
+  { key = "з", mods = "Control", chars = "\u0010" },  # p
+  { key = "й", mods = "Control", chars = "\u0011" },  # q
+  { key = "к", mods = "Control", chars = "\u0012" },  # r
+  { key = "ы", mods = "Control", chars = "\u0013" },  # s
+  { key = "е", mods = "Control", chars = "\u0014" },  # t
+  { key = "г", mods = "Control", chars = "\u0015" },  # u
+  { key = "м", mods = "Control", chars = "\u0016" },  # v
+  { key = "ц", mods = "Control", chars = "\u0017" },  # w
+  { key = "ч", mods = "Control", chars = "\u0018" },  # x
+  { key = "н", mods = "Control", chars = "\u0019" },  # y
+  { key = "я", mods = "Control", chars = "\u001a" },  # z
+  { key = "ф", mods = "Alt", chars = "\u001ba" },  # a
+  { key = "и", mods = "Alt", chars = "\u001bb" },  # b
+  { key = "с", mods = "Alt", chars = "\u001bc" },  # c
+  { key = "в", mods = "Alt", chars = "\u001bd" },  # d
+  { key = "у", mods = "Alt", chars = "\u001be" },  # e
+  { key = "а", mods = "Alt", chars = "\u001bf" },  # f
+  { key = "п", mods = "Alt", chars = "\u001bg" },  # g
+  { key = "р", mods = "Alt", chars = "\u001bh" },  # h
+  { key = "ш", mods = "Alt", chars = "\u001bi" },  # i
+  { key = "о", mods = "Alt", chars = "\u001bj" },  # j
+  { key = "л", mods = "Alt", chars = "\u001bk" },  # k
+  { key = "д", mods = "Alt", chars = "\u001bl" },  # l
+  { key = "ь", mods = "Alt", chars = "\u001bm" },  # m
+  { key = "т", mods = "Alt", chars = "\u001bn" },  # n
+  { key = "щ", mods = "Alt", chars = "\u001bo" },  # o
+  { key = "з", mods = "Alt", chars = "\u001bp" },  # p
+  { key = "й", mods = "Alt", chars = "\u001bq" },  # q
+  { key = "к", mods = "Alt", chars = "\u001br" },  # r
+  { key = "ы", mods = "Alt", chars = "\u001bs" },  # s
+  { key = "е", mods = "Alt", chars = "\u001bt" },  # t
+  { key = "г", mods = "Alt", chars = "\u001bu" },  # u
+  { key = "м", mods = "Alt", chars = "\u001bv" },  # v
+  { key = "ц", mods = "Alt", chars = "\u001bw" },  # w
+  { key = "ч", mods = "Alt", chars = "\u001bx" },  # x
+  { key = "н", mods = "Alt", chars = "\u001by" },  # y
+  { key = "я", mods = "Alt", chars = "\u001bz" },  # z
+]
