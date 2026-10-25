@@ -62,6 +62,14 @@ white   = '#ffffff'
 bindings = [
   { key = "Insert", mods = "Shift", action = "Paste" },
 
+  # Alacritty implements the kitty keyboard protocol but not xterm's
+  # modifyOtherKeys, and tmux only ever asks the outer terminal for
+  # modifyOtherKeys. Without these, Shift/Ctrl+Enter reach tmux as a plain
+  # CR and become indistinguishable from Enter. Emitting kitty CSI-u makes
+  # tmux decode them as real S-Enter/C-Enter and re-encode for the pane.
+  { key = "Enter", mods = "Shift", chars = "\u001b[13;2u" },
+  { key = "Enter", mods = "Control", chars = "\u001b[13;5u" },
+
   # Russian layout: translate Ctrl/Alt+RU-letter to the Latin control
   # sequence (same letter table as nvim langmap). Legacy encoding has no
   # representation for Ctrl+non-ASCII, so these keep shortcuts working
