@@ -255,12 +255,6 @@ stow -v -t "$HOME/.config" .
 echo "--- Linking home-level configs ---"
 ln -sfn "$DOTFILES_DIR/config/tmux/tmux.conf" "$HOME/.tmux.conf"
 
-# --- Session units (Super alone opens the launcher) ---
-if command -v systemctl >/dev/null 2>&1; then
-    systemctl --user daemon-reload 2>/dev/null || true
-    systemctl --user enable super-launcher.service 2>/dev/null || true
-fi
-
 # --- Theme state ---
 # Commons/Color.qml reads the palette from XDG state, and the trimmed fork ships
 # no themes/ to regenerate it, so a fresh machine would come up colourless.

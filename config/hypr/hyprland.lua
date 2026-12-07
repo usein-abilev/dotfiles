@@ -1,7 +1,6 @@
 -- Programs used across modules
 terminal    = "alacritty"
 fileManager = "nautilus"
--- handled by scripts/super-launcher.py (evdev listener)
 
 ------------------
 ---- MONITORS ----

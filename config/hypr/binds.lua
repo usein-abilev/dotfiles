@@ -15,7 +15,8 @@ hl.bind(mainMod .. " + M",
     hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.window.float({ action = "toggle" }))
--- launcher: Super key alone handled by scripts/super-launcher.py (evdev listener)
+-- launcher: Super key alone (release bind; cancelled if another key is pressed)
+hl.bind(mainMod .. " + SUPER_L", hl.dsp.exec_cmd("pkill -x rofi || rofi -show drun"), { release = true })
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 

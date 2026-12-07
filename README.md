@@ -11,7 +11,7 @@ The repo contains my personal configs for Linux to easily setup on a new machine
 | `alacritty/` | **Alacritty** - terminal emulator, SFMono Nerd Font 16pt, custom dark palette |
 | `rofi/` | **Rofi** - launcher with custom theme (`config.rasi`, `colors.rasi`) |
 | `omarchy/` | **Omarchy/Quickshell** - shell config (`shell.toml`, `shell.json` incl. the built-in keyboard-layout widget) plus custom QML plugins `usein.power` (power button) and `usein.menu-button` |
-| `systemd/` | **Systemd user units** - `super-launcher.service` (Super key alone opens the app launcher) and `hypr-session.target` (session lifecycle) |
+| `systemd/` | **Systemd user units** - `hypr-session.target` (session lifecycle) |
 | `hypr/` | **Hyprland** - Wayland compositor, Lua config (`hyprland.lua`, `appearance.lua`, `binds.lua`, `autostart.lua`, `monitors.lua`) with Omarchy-based capture stack: smart screenshots, screen recording, OCR text extraction, Tensaku annotation editor |
 
 ## Other top-level dirs

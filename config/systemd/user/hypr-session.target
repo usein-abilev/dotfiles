@@ -1,6 +1,6 @@
 [Unit]
 Description=Hyprland session entry point (env published, session services start)
 # graphical-session.target refuses manual start/stop — it must be pulled in
-# as a dependency; super-launcher hangs off THIS unit, not that target.
+# as a dependency; session services hang off THIS unit, not that target.
 Wants=graphical-session.target
 After=graphical-session.target
