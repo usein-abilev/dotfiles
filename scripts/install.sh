@@ -254,6 +254,7 @@ stow -v -t "$HOME/.config" .
 # --- Home-level links (targets stow's ~/.config run cannot reach) ---
 echo "--- Linking home-level configs ---"
 ln -sfn "$DOTFILES_DIR/config/tmux/tmux.conf" "$HOME/.tmux.conf"
+ln -sfn "$DOTFILES_DIR/config/clang-format" "$HOME/.clang-format"
 
 # --- Theme state ---
 # Commons/Color.qml reads the palette from XDG state, and the trimmed fork ships

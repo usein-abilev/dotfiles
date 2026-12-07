@@ -26,4 +26,4 @@ dbus-update-activation-environment --systemd --all
 # is a shim because graphical-session.target refuses manual start.
 systemctl --user start hypr-session.target
 
-exec $OMARCHY_PATH/bin/omarchy-launch-shell
+exec "$OMARCHY_PATH/bin/omarchy-launch-shell"
