@@ -73,10 +73,54 @@ hl.animation({ leaf = "layersIn", enabled = true, speed = 1, bezier = "easeOutQu
 hl.animation({ leaf = "layersOut", enabled = true, speed = 1, bezier = "linear", style = "fade" })
 hl.animation({ leaf = "fadeLayersIn", enabled = true, speed = 1, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 1, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 1, bezier = "almostLinear", style = "slide" })
+hl.animation({ leaf = "workspacesIn", enabled = true, speed = 1.8, bezier = "easeOutQuint", style = "slide" })
+hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.8, bezier = "easeOutQuint", style = "slide" })
 hl.animation({ leaf = "zoomFactor", enabled = true, speed = 1, bezier = "quick" })
 
 -- Remove animation from the slurp region picker used by screenshots/recording
 hl.layer_rule({ match = { namespace = "selection" }, no_anim = true, animation = "none" })
+
+------------------------------
+---- TITLE BARS ----
+------------------------------
+pcall(function()
+    hl.plugin.load(os.getenv("HOME") .. "/.local/share/hyprbars/hyprbars.so")
+
+    hl.plugin.hyprbars.add_button({
+        bg_color = "rgb(ff5f57)",
+        fg_color = "rgb(1e1e1e)",
+        size     = 16,
+        icon     = "✕",
+        action   = "hyprctl dispatch 'hl.dsp.window.close()'",
+    })
+    hl.config({
+        plugin = {
+            hyprbars = {
+                bar_height                 = 34,
+                bar_color                  = "rgba(32323232)",
+                bar_text_size              = 16,
+                bar_text_align             = "center",
+                bar_part_of_window         = true,
+                bar_precedence_over_border = true,
+                bar_padding                = 12,
+                icon_on_hover              = true,
+                on_double_click            = "hyprctl dispatch 'hl.dsp.window.fullscreen()'",
+                col                        = { text = "rgba(ffffffff)" },
+            },
+        },
+    })
+
+    hl.window_rule({
+        name = "no-hyprbars-tiled",
+        match = { class = ".*" },
+
+        ["hyprbars:no_bar"] = true,
+    })
+
+    hl.window_rule({
+        name = "yes-hyprbars-terminal",
+        match = { class = "^(Alacritty)$" },
+        ["hyprbars:no_bar"] = false,
+    })
+end)

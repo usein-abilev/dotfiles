@@ -57,9 +57,22 @@ hl.config({
     },
 })
 
+-- keep hyprland from auto-switching to hdr
+hl.config({
+    render = {
+        cm_auto_hdr = 0,
+    },
+})
+
 hl.config({
     dwindle = {
         preserve_split = true,
+    },
+})
+
+hl.config({
+    binds = {
+        drag_center_window = false,
     },
 })
 
@@ -86,12 +99,6 @@ hl.permission("/usr/bin/grim", "screencopy", "allow")
 -----------------
 ---- WINDOWS ----
 -----------------
-local suppressMaximizeRule = hl.window_rule({
-    name           = "suppress-maximize-events",
-    match          = { class = ".*" },
-
-    suppress_event = "maximize",
-})
 
 hl.window_rule({
     name     = "fix-xwayland-drags",
@@ -145,6 +152,7 @@ hl.config({
         kb_rules     = "",
 
         follow_mouse = 2,
+        float_switch_override_focus = 0, -- no focus change when corssing float/tiled borders
 
         sensitivity  = 0,
 
