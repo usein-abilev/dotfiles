@@ -16,8 +16,7 @@ family = "SFMono Nerd Font"
 style = "Italic"
 
 [font.normal]
-family = "JetBrains Mono"
-# family = "SFMono Nerd Font"
+family = "SFMono Nerd Font"
 style = "Medium"
 
 [general]
