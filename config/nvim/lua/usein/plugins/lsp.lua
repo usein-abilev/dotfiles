@@ -30,6 +30,7 @@ return {
                 "gopls",
                 "eslint",
                 "lua_ls",
+                "clangd",
             },
         })
 
@@ -82,7 +83,7 @@ return {
             end,
         })
 
-        vim.lsp.enable({ "gopls", "eslint", "lua_ls", "tsc" })
+        vim.lsp.enable({ "gopls", "eslint", "lua_ls", "tsc", "clangd" })
 
         -- Diagnostics look
         vim.diagnostic.config({

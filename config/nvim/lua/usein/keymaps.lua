@@ -52,6 +52,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
         local builtin = require("telescope.builtin")
 
         set("n", "gd", vim.lsp.buf.definition, opts)
+        set("n", "gD", vim.lsp.buf.declaration, opts)
         set("n", "gr", builtin.lsp_references, opts)
         set("n", "gi", builtin.lsp_implementations, opts)
         set("n", "gt", builtin.lsp_type_definitions, opts)
