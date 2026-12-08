@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Launch the omarchy Quickshell top-bar from the local quattro checkout.
+# Launch the omarchy Quickshell shell from the local fork checkout.
 # OMARCHY_PATH normally comes from the session env (hyprland.lua hl.env);
 # the fallback keeps this script working standalone.
 export OMARCHY_PATH="${OMARCHY_PATH:-$HOME/dotfiles/omarchy}"

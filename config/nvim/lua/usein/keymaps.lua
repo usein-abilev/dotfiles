@@ -3,8 +3,7 @@ local set = vim.keymap.set
 set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 set({ 'n', 'i', 'v' }, '<C-c>', '<Esc>:nohlsearch<CR>', { noremap = true, silent = true })
 
--- directory view (project view)
--- set("n", "<leader>pv", vim.cmd.Ex)
+-- directory view (oil)
 set("n", "<leader>pv", "<cmd>Oil<CR>")
 
 -- Move selected lines up/down

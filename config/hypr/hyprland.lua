@@ -1,4 +1,3 @@
--- Programs used across modules
 terminal    = "alacritty"
 fileManager = "nautilus"
 
@@ -11,7 +10,7 @@ fileManager = "nautilus"
 require("monitors")
 
 ---------------------
----- ENVIRONEMNT ----
+---- ENVIRONMENT ----
 ---------------------
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
@@ -22,15 +21,11 @@ hl.env("LIBVA_DRIVER_NAME", "nvidia")
 hl.env("GBM_BACKEND", "nvidia-drm")
 -- indirect is more stable on NVIDIA 500-series drivers
 hl.env("NVD_BACKEND", "indirect")
--- omarchy shell checkout (quattro branch); consumed by start-omarchy.sh,
--- bin/* helpers and keybind IPC calls
+-- omarchy shell fork checkout (cloned by install.sh)
 hl.env("OMARCHY_PATH", os.getenv("HOME") .. "/dotfiles/omarchy")
--- capture helpers on PATH so binds resolve omarchy-* / tensaku-edit directly
--- ~/.local/bin first: ttfx and other user tools must resolve in Hyprland-spawned
--- children (TTY login PATH lacks it, which broke omarchy-screensaver)
--- omarchy-shims next: local overrides win over the fork's bin/
--- Guarded: this block re-runs on every config load (hyprctl reload), and an
--- unguarded prepend adds another duplicate set to PATH each time.
+-- PATH order: ~/.local/bin (TTY login PATH lacks it), then omarchy-shims
+-- (override the fork's bin/), then the fork's bin/.
+-- Guarded: this re-runs on every hyprctl reload and would duplicate entries.
 local function prepend_path(dirs, current)
     for i = #dirs, 1, -1 do
         if not (":" .. current .. ":"):find(":" .. dirs[i] .. ":", 1, true) then
@@ -131,7 +126,7 @@ hl.window_rule({
     center = true,
 })
 
--- Fullscreen screensaver (omarchy apps/system.lua)
+-- Fullscreen screensaver
 hl.window_rule({
     name       = "omarchy-screensaver",
     match      = { class = "org.omarchy.screensaver" },
@@ -152,7 +147,7 @@ hl.config({
         kb_rules     = "",
 
         follow_mouse = 2,
-        float_switch_override_focus = 0, -- no focus change when corssing float/tiled borders
+        float_switch_override_focus = 0, -- no focus change when crossing float/tiled borders
 
         sensitivity  = 0,
 
@@ -180,13 +175,8 @@ require("binds")
 -------------------------
 ---- OMARCHY TOGGLES ----
 -------------------------
--- Load persistent runtime toggles written by omarchy-* helpers
--- (omarchy-display-switch, omarchy-hyprland-monitor-internal, ...).
--- Each file in $XDG_STATE_HOME/omarchy/toggles/hypr/ is a Lua snippet that
--- overrides the base monitor config above (e.g. internal-monitor-disable.lua
--- sets hl.monitor({ output = "eDP-1", disabled = true })).
--- NOTE: applied last so toggles take precedence over monitors.lua; store these
--- as state, never tracked in the dotfiles tree.
+-- Runtime toggles written by omarchy-* helpers ($XDG_STATE_HOME/omarchy/toggles/hypr/*.lua).
+-- Loaded last so they override monitors.lua; they are state, never tracked here.
 do
     local omarchy_path = os.getenv("HOME") .. "/dotfiles/omarchy"
     local state_home = os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")

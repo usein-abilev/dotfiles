@@ -15,7 +15,6 @@ return {
             ft = "lua",
             opts = {
                 library = {
-                    -- See the configuration section for more details
                     -- Load luvit types when the `vim.uv` word is found
                     { path = "${3rd}/luv/library", words = { "vim%.uv" } },
                 },
@@ -99,13 +98,6 @@ return {
         -- Formatter
         local conform = require("conform");
         conform.setup({
-            -- format_on_save = function(bufnr)
-            --     conform.format({
-            --         lsp_fallback = true,
-            --         async = false,
-            --         timeout_ms = 500,
-            --     });
-            -- end,
             formatters_by_ft = {
                 javascript = { "prettier", "eslint_d", stop_after_first = true },
                 typescript = { "prettier", "eslint_d", stop_after_first = true },

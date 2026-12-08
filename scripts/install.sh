@@ -5,7 +5,6 @@
 # Hyprland session and capture pipeline the Hyprland config expects.
 # Safe to rerun: every step is skipped or idempotent when already done.
 
-# Exit on error
 set -e
 
 DOTFILES_DIR="$HOME/dotfiles"
@@ -69,7 +68,6 @@ fi
 
 # --- Neovim Nightly (v0.11+) ---
 echo "--- Installing Neovim Nightly ---"
-# Remove old installation if exists
 if [ -d "/opt/nvim-linux-x86_64" ]; then
     sudo rm -rf /opt/nvim-linux-x86_64
 fi
@@ -131,14 +129,6 @@ export SUDO_EDITOR='/opt/nvim-linux-x86_64/bin/nvim'
 EOT
 fi
 
-# --- cliphist (clipboard manager backend, built from source with Go) ---
-if command -v cliphist >/dev/null 2>&1; then
-    echo "--- cliphist already installed ---"
-else
-    echo "--- Installing cliphist via go install ---"
-    go install github.com/sentriz/cliphist@latest
-fi
-
 # ---------------------------------------------------------------------------
 # Fedora: Hyprland session + capture pipeline dependencies
 # ---------------------------------------------------------------------------
@@ -181,11 +171,8 @@ else
 fi
 
 # --- Omarchy shell fork (exposed as OMARCHY_PATH) ---
-# The fork is its own repo: the closure of what the shell, the menu and the
-# keybinds invoke, with upstream's unused surface trimmed away. It is cloned
-# here rather than vendored. The path matters — config/hypr/hyprland.lua,
-# config/hypr/scripts/start-omarchy.sh and the /usr/bin/omarchy-dns symlink all
-# resolve OMARCHY_PATH to $DOTFILES_DIR/omarchy.
+# The path matters: hyprland.lua, start-omarchy.sh and /usr/bin/omarchy-dns
+# all expect it at $DOTFILES_DIR/omarchy.
 if [ -d "$DOTFILES_DIR/omarchy/shell" ]; then
     echo "--- omarchy-shell fork present (pin ${OMARCHY_PIN}, upstream base ${OMARCHY_UPSTREAM_REF:0:7}) ---"
 else
